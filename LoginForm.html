@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supabase Authentication System</title>
+    <link rel="stylesheet" href="LoginForm.css">
+</head>
+
+<body>
+
+    <!-- LOGIN AND REGISTRATION -->
+
+    <div class="container" id="loginContainer">
+
+        <div class="logo">
+            <h1>SECURE LOGIN</h1>
+            <p>Welcome to your account</p>
+        </div>
+
+        <h2 id="formTitle">Welcome Back!</h2>
+
+        <p class="subtitle" id="formSubtitle">
+            Please enter your account details.
+        </p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+                minlength="6"
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="switch">
+            <span id="switchText">
+                Don't have an account?
+            </span>
+
+            <a href="#" id="switchButton">Register</a>
+        </div>
+
+    </div>
+
+
+    <!-- EMAIL OTP VERIFICATION -->
+
+    <div class="container" id="otpContainer" style="display: none;">
+
+        <div class="logo">
+            <h1>EMAIL SECURITY</h1>
+            <p>Account Verification</p>
+        </div>
+
+        <div class="icon">
+            ✉
+        </div>
+
+        <h2>Verify Your Email</h2>
+
+        <p class="subtitle">
+            We have sent a 6-digit verification code
+            to your registered email address.
+        </p>
+
+        <form id="otpForm">
+
+            <label>Verification Code</label>
+
+            <input
+                type="text"
+                id="otpCode"
+                placeholder="Enter 6-digit code"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                required
+            >
+
+            <button type="submit">
+                Verify Account
+            </button>
+
+        </form>
+
+        <button id="resendButton" class="secondary">
+            Resend Code
+        </button>
+
+        <p id="otpMessage"></p>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="container dashboard" id="dashboard"
+         style="display: none;">
+
+        <div class="logo">
+            <h1>SECURE LOGIN</h1>
+            <p>Account Dashboard</p>
+        </div>
+
+        <div class="icon">
+            ✓
+        </div>
+
+        <h2>Welcome!</h2>
+
+        <p class="subtitle">
+            You have successfully logged in.
+        </p>
+
+        <div class="user-info">
+
+            <p>Account Information</p>
+
+            <h3 id="userEmail"></h3>
+
+            <span class="status">
+                Verified Account
+            </span>
+
+        </div>
+
+        <button id="logoutButton">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="LoginForm.js"></script>
+
+</body>
+</html>
